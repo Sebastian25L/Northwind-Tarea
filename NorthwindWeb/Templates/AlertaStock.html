@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{{Titulo}}</title>
+</head>
+<body style="margin:0;padding:0;background-color:#f1f5f9;font-family:Arial,Helvetica,sans-serif;">
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background-color:#f1f5f9;padding:24px 0;">
+    <tr>
+      <td align="center">
+        <table role="presentation" width="600" cellpadding="0" cellspacing="0" style="max-width:600px;width:100%;background-color:#ffffff;border:1px solid #e2e8f0;">
+
+          <!-- Encabezado: identificación de la aplicación -->
+          <tr>
+            <td style="background-color:#1e3a8a;padding:24px 32px;color:#ffffff;">
+              <p style="margin:0;font-size:22px;font-weight:bold;letter-spacing:1px;">NORTHWIND TRADERS</p>
+              <p style="margin:4px 0 0 0;font-size:13px;color:#bfdbfe;">Sistema de gestión comercial</p>
+            </td>
+          </tr>
+
+          <!-- Franja de alerta -->
+          <tr>
+            <td style="background-color:#fef3c7;border-bottom:3px solid #d97706;padding:12px 32px;">
+              <p style="margin:0;font-size:13px;font-weight:bold;color:#92400e;">ALERTA DE INVENTARIO</p>
+            </td>
+          </tr>
+
+          <!-- Título y mensaje -->
+          <tr>
+            <td style="padding:28px 32px 8px 32px;">
+              <h1 style="margin:0 0 12px 0;font-size:20px;color:#0f172a;">{{Titulo}}</h1>
+              <p style="margin:0;font-size:14px;line-height:22px;color:#334155;">
+                El producto <strong>{{Producto}}</strong> quedó por debajo del límite mínimo de existencias
+                después de la operación <strong>{{Operacion}}</strong>. Se recomienda revisar el inventario
+                y coordinar la reposición con el proveedor.
+              </p>
+            </td>
+          </tr>
+
+          <!-- Datos dinámicos de la operación -->
+          <tr>
+            <td style="padding:16px 32px;">
+              <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border:1px solid #e2e8f0;font-size:14px;color:#0f172a;">
+                <tr>
+                  <td style="padding:10px 14px;background-color:#f8fafc;width:45%;font-weight:bold;border-bottom:1px solid #e2e8f0;">Código del producto</td>
+                  <td style="padding:10px 14px;border-bottom:1px solid #e2e8f0;">{{ProductoId}}</td>
+                </tr>
+                <tr>
+                  <td style="padding:10px 14px;background-color:#f8fafc;font-weight:bold;border-bottom:1px solid #e2e8f0;">Producto</td>
+                  <td style="padding:10px 14px;border-bottom:1px solid #e2e8f0;">{{Producto}}</td>
+                </tr>
+                <tr>
+                  <td style="padding:10px 14px;background-color:#f8fafc;font-weight:bold;border-bottom:1px solid #e2e8f0;">Categoría</td>
+                  <td style="padding:10px 14px;border-bottom:1px solid #e2e8f0;">{{Categoria}}</td>
+                </tr>
+                <tr>
+                  <td style="padding:10px 14px;background-color:#f8fafc;font-weight:bold;border-bottom:1px solid #e2e8f0;">Unidades disponibles</td>
+                  <td style="padding:10px 14px;border-bottom:1px solid #e2e8f0;color:#b91c1c;font-weight:bold;">{{Unidades}}</td>
+                </tr>
+                <tr>
+                  <td style="padding:10px 14px;background-color:#f8fafc;font-weight:bold;border-bottom:1px solid #e2e8f0;">Límite establecido</td>
+                  <td style="padding:10px 14px;border-bottom:1px solid #e2e8f0;">{{Limite}}</td>
+                </tr>
+                <tr>
+                  <td style="padding:10px 14px;background-color:#f8fafc;font-weight:bold;border-bottom:1px solid #e2e8f0;">Unidades en pedido</td>
+                  <td style="padding:10px 14px;border-bottom:1px solid #e2e8f0;">{{UnidadesPedidas}}</td>
+                </tr>
+                <tr>
+                  <td style="padding:10px 14px;background-color:#f8fafc;font-weight:bold;">Registrado por</td>
+                  <td style="padding:10px 14px;">{{Usuario}}</td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+
+          <!-- Fecha de generación -->
+          <tr>
+            <td style="padding:8px 32px 24px 32px;">
+              <p style="margin:0;font-size:12px;color:#64748b;">Fecha de generación: {{FechaGeneracion}}</p>
+            </td>
+          </tr>
+
+          <!-- Pie de página -->
+          <tr>
+            <td style="background-color:#f8fafc;border-top:1px solid #e2e8f0;padding:18px 32px;">
+              <p style="margin:0;font-size:12px;line-height:18px;color:#64748b;">
+                Este mensaje fue generado automáticamente por Northwind Traders al registrar una operación en el inventario.
+                No responda a este correo.<br />
+                ESPE Sede Santo Domingo · Desarrollo Web para Integración de Tecnologías
+              </p>
+            </td>
+          </tr>
+
+        </table>
+      </td>
+    </tr>
+  </table>
+</body>
+</html>

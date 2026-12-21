@@ -1,0 +1,210 @@
+@model IEnumerable<NorthwindWeb.Models.Product>
+
+@{
+    ViewData["Title"] = "Index";
+}
+
+<h1>Index</h1>
+
+@if (TempData["SuccessMessage"] is string ok)
+{
+    <div class="alert alert-success"><i class="bi bi-check-circle me-1"></i>@ok</div>
+}
+@if (TempData["WarningMessage"] is string aviso)
+{
+    <div class="alert alert-warning"><i class="bi bi-exclamation-triangle me-1"></i>@aviso</div>
+}
+@*
+<div>   
+    <p>
+        Total Products: @ViewBag.TotalProducts
+    </p>
+    <p>
+        Total with Stock: @ViewBag.ConStockProducts
+    </p>
+    <p>
+        Total Price: @ViewBag.PromedioBag
+    </p>
+</div>
+
+<h5>Productos y categorías mediante Join</h5>
+<ul class="list-group mb-4">
+    @foreach (var fila in
+        (IEnumerable<string>)ViewBag.ResultadoJoin)
+    {
+        <li class="list-group-item">@fila</li>
+    }
+</ul>
+*@
+@if (User.PuedeGestionar())
+{
+    <p>
+        <a asp-action="Create" class="btn btn-primary btn-sm">
+            <i class="bi bi-plus-circle me-1"></i>Crear
+        </a>
+    </p>
+}
+<!-- <p>
+    Total de productos Confections: @ViewBag.Total
+</p>
+<p>
+    Página mostrada: @ViewBag.Pagina
+</p>
+<p>
+    Registros por página: @ViewBag.Tamanio
+</p>
+<p>
+    Registros omitidos (Skip): @ViewBag.Omitidos
+</p> -->
+<!-- <p>
+    Total general de productos: @ViewBag.Total
+</p>
+<p>
+    Productos con stock: @ViewBag.ConStock
+</p>
+<p>
+    Productos con precio mayor a 30: @ViewBag.Mayor30
+</p> -->
+@* <h5>Productos por categoría</h5>
+<ul class="list-group mb-4">
+    @foreach (var fila in (IEnumerable<string>)ViewBag.Categorias)
+    {
+        <li class="list-group-item">@fila</li>
+    }
+</ul> *@
+@*<h5>Top 5 proveedores con más productos</h5>
+<ul class="list-group mb-4">
+    @foreach (var fila in (IEnumerable<string>)ViewBag.Proveedores)
+    {
+        <li class="list-group-item">@fila</li>
+    }
+</ul>*@
+@*<h5>Stock total por categoría</h5>
+<ul class="list-group mb-4">
+    @foreach (var fila in (IEnumerable<string>)ViewBag.StockCategorias)
+    {
+        <li class="list-group-item">@fila</li>
+    }
+</ul>*@
+@*<h5>Top 5 países de proveedores</h5>
+<ul class="list-group mb-4">
+    @foreach (var fila in (IEnumerable<string>)ViewBag.Paises)
+    {
+        <li class="list-group-item">@fila</li>
+    }
+</ul>*@
+@*<h5>Los 7 productos más caros (Join Products–Categories)</h5>
+<ul class="list-group mb-4">
+    @foreach (var fila in (IEnumerable<string>)ViewBag.ResultadoJoin)
+    {
+        <li class="list-group-item">@fila</li>
+    }
+</ul>*@
+<!-- <p>
+    Pedidos considerados: @ViewBag.Pedidos
+</p>
+<p>
+    Líneas de detalle: @ViewBag.Lineas
+</p> -->
+<!-- <p>
+    Producto más vendido: @ViewBag.Producto
+</p>
+<p>
+    Unidades totales vendidas: @ViewBag.UnidadesProducto
+</p>
+<p>
+    Cliente que más unidades adquirió: @ViewBag.Cliente
+</p>
+<p>
+    Unidades adquiridas por ese cliente: @ViewBag.UnidadesCliente
+</p> -->
+@*<h5>@ViewBag.TituloJoin</h5>
+<ul class="list-group mb-4">
+    @foreach (var fila in (IEnumerable<string>)ViewBag.ResultadoJoin)
+    {
+        <li class="list-group-item">@fila</li>
+    }
+</ul>*@
+
+<p>
+</p>
+<table class="table">
+    <thead>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.ProductName)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.QuantityPerUnit)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.UnitPrice)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.UnitsInStock)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.UnitsOnOrder)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.ReorderLevel)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Discontinued)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Category.CategoryName)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Supplier)
+            </th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model) {
+        <tr>
+            <td>
+                @Html.DisplayFor(modelItem => item.ProductName)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.QuantityPerUnit)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.UnitPrice)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.UnitsInStock)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.UnitsOnOrder)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.ReorderLevel)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Discontinued)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Category.CategoryName)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Supplier.CompanyName)
+            </td>
+            <td>
+                <div class="d-flex gap-1">
+                    <a asp-action="Details" asp-route-id="@item.ProductId" class="btn btn-sm btn-outline-secondary">Detalles</a>
+                    @if (User.PuedeGestionar())
+                    {
+                        <a asp-action="Edit" asp-route-id="@item.ProductId" class="btn btn-sm btn-outline-primary">Editar</a>
+                    }
+                    @if (User.EsAdministrador())
+                    {
+                        <a asp-action="Delete" asp-route-id="@item.ProductId" class="btn btn-sm btn-outline-danger">Eliminar</a>
+                    }
+                </div>
+            </td>
+        </tr>
+}
+    </tbody>
+</table>

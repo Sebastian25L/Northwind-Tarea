@@ -1,0 +1,57 @@
+@model IEnumerable<NorthwindWeb.Models.ViewModels.UsuarioRolesViewModel>
+@{
+    ViewData["Title"] = "Usuarios y roles";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h1 class="h3 fw-bold mb-0"><i class="bi bi-shield-lock me-2"></i>Usuarios y roles</h1>
+    <span class="badge bg-danger-subtle text-danger border border-danger-subtle">Solo Administrador</span>
+</div>
+
+<div class="card">
+    <div class="card-body p-0">
+        <table class="table table-hover mb-0">
+            <thead>
+                <tr>
+                    <th>Correo</th>
+                    <th>Correo confirmado</th>
+                    <th>Roles asignados</th>
+                    <th class="text-end">Acciones</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var u in Model)
+                {
+                    <tr>
+                        <td>@u.Email</td>
+                        <td>
+                            @if (u.EmailConfirmado)
+                            {
+                                <span class="badge bg-success">Sí</span>
+                            }
+                            else
+                            {
+                                <span class="badge bg-secondary">No</span>
+                            }
+                        </td>
+                        <td>
+                            @if (u.Roles.Count == 0)
+                            {
+                                <span class="text-muted small">Sin rol</span>
+                            }
+                            @foreach (var r in u.Roles)
+                            {
+                                <span class="badge bg-primary me-1">@r</span>
+                            }
+                        </td>
+                        <td class="text-end">
+                            <a asp-action="Roles" asp-route-id="@u.Id" class="btn btn-sm btn-outline-primary">
+                                <i class="bi bi-person-gear me-1"></i>Gestionar roles
+                            </a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

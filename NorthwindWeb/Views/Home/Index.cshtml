@@ -1,0 +1,390 @@
+@model NorthwindWeb.Models.DashboardViewModel
+@{
+    ViewData["Title"] = "Dashboard - Northwind Traders";
+}
+
+<!-- Hero / Welcome Banner -->
+<div class="card text-white mb-4 border-0 shadow-sm" style="background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%) !important;">    <div class="card-body p-4 p-md-5">
+        <div class="row align-items-center">
+            <div class="col-lg-8">
+                <span class="badge bg-primary-subtle text-primary border border-primary-subtle px-3 py-1 mb-2">
+                    <i class="bi bi-hdd-network me-1"></i> Base de Datos PostgreSQL Activa
+                </span>
+                <h1 class="display-6 fw-bold mb-2">Northwind Traders Dashboard</h1>
+                <p class="lead text-light mb-3" style="opacity: 0.85;">
+                    Visualización y administración completa de la base de datos <strong>northwind</strong> de PostgreSQL (pgAdmin). Explora pedidos, inventario, clientes y proveedores en tiempo real.
+                </p>
+                <div class="d-flex flex-wrap gap-2">
+                    @if (User.PuedeVerComercial())
+                    {
+                    <a asp-controller="Orders" asp-action="Index" class="btn btn-primary px-3">
+                        <i class="bi bi-cart3 me-1"></i> Ver Pedidos
+                    </a>
+                    }
+                    <a asp-controller="Products" asp-action="Index" class="btn btn-outline-light px-3">
+                        <i class="bi bi-box-seam me-1"></i> Catálogo de Productos
+                    </a>
+                    @if (User.PuedeVerComercial())
+                    {
+                    <a asp-controller="Customers" asp-action="Index" class="btn btn-outline-light px-3">
+                        <i class="bi bi-people me-1"></i> Lista de Clientes
+                    </a>
+                    }
+                </div>
+            </div>
+            <div class="col-lg-4 d-none d-lg-flex justify-content-end">
+                <div class="bg-white bg-opacity-10 rounded-4 p-4 text-center border border-white border-opacity-10" style="backdrop-filter: blur(8px);">
+                    <i class="bi bi-database text-info" style="font-size: 3.5rem;"></i>
+                    <h5 class="mt-2 mb-1">PostgreSQL 16/17</h5>
+                    <p class="text-white-50 small mb-0">Base: <code>northwind</code></p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- KPI Cards -->
+<div class="row g-3 mb-4">
+    <div class="col-6 col-md-4 col-xl-2">
+        <a asp-controller="Products" asp-action="Index" class="text-decoration-none">
+            <div class="card stat-card h-100 border-start border-primary border-4">
+                <div class="card-body p-3">
+                    <div class="d-flex justify-content-between align-items-center mb-2">
+                        <span class="text-muted small fw-semibold">PRODUCTOS</span>
+                        <div class="bg-primary-subtle text-primary rounded-circle d-flex align-items-center justify-content-center" style="width: 32px; height: 32px;">
+                            <i class="bi bi-box-seam"></i>
+                        </div>
+                    </div>
+                    <h3 class="fw-bold mb-0 text-dark">@Model.TotalProducts</h3>
+                    <small class="text-muted">En inventario</small>
+                </div>
+            </div>
+        </a>
+    </div>
+
+    @if (User.PuedeVerComercial())
+    {
+    <div class="col-6 col-md-4 col-xl-2">
+        <a asp-controller="Customers" asp-action="Index" class="text-decoration-none">
+            <div class="card stat-card h-100 border-start border-success border-4">
+                <div class="card-body p-3">
+                    <div class="d-flex justify-content-between align-items-center mb-2">
+                        <span class="text-muted small fw-semibold">CLIENTES</span>
+                        <div class="bg-success-subtle text-success rounded-circle d-flex align-items-center justify-content-center" style="width: 32px; height: 32px;">
+                            <i class="bi bi-people"></i>
+                        </div>
+                    </div>
+                    <h3 class="fw-bold mb-0 text-dark">@Model.TotalCustomers</h3>
+                    <small class="text-muted">Registrados</small>
+                </div>
+            </div>
+        </a>
+    </div>
+    }
+
+    @if (User.PuedeVerComercial())
+    {
+    <div class="col-6 col-md-4 col-xl-2">
+        <a asp-controller="Orders" asp-action="Index" class="text-decoration-none">
+            <div class="card stat-card h-100 border-start border-warning border-4">
+                <div class="card-body p-3">
+                    <div class="d-flex justify-content-between align-items-center mb-2">
+                        <span class="text-muted small fw-semibold">PEDIDOS</span>
+                        <div class="bg-warning-subtle text-warning rounded-circle d-flex align-items-center justify-content-center" style="width: 32px; height: 32px;">
+                            <i class="bi bi-receipt"></i>
+                        </div>
+                    </div>
+                    <h3 class="fw-bold mb-0 text-dark">@Model.TotalOrders</h3>
+                    <small class="text-muted">Procesados</small>
+                </div>
+            </div>
+        </a>
+    </div>
+    }
+
+    <div class="col-6 col-md-4 col-xl-2">
+        <a asp-controller="Categories" asp-action="Index" class="text-decoration-none">
+            <div class="card stat-card h-100 border-start border-info border-4">
+                <div class="card-body p-3">
+                    <div class="d-flex justify-content-between align-items-center mb-2">
+                        <span class="text-muted small fw-semibold">CATEGORÍAS</span>
+                        <div class="bg-info-subtle text-info rounded-circle d-flex align-items-center justify-content-center" style="width: 32px; height: 32px;">
+                            <i class="bi bi-tags"></i>
+                        </div>
+                    </div>
+                    <h3 class="fw-bold mb-0 text-dark">@Model.TotalCategories</h3>
+                    <small class="text-muted">Familias</small>
+                </div>
+            </div>
+        </a>
+    </div>
+
+    @if (User.EsAdministrador())
+    {
+    <div class="col-6 col-md-4 col-xl-2">
+        <a asp-controller="Employees" asp-action="Index" class="text-decoration-none">
+            <div class="card stat-card h-100 border-start border-danger border-4">
+                <div class="card-body p-3">
+                    <div class="d-flex justify-content-between align-items-center mb-2">
+                        <span class="text-muted small fw-semibold">EMPLEADOS</span>
+                        <div class="bg-danger-subtle text-danger rounded-circle d-flex align-items-center justify-content-center" style="width: 32px; height: 32px;">
+                            <i class="bi bi-person-badge"></i>
+                        </div>
+                    </div>
+                    <h3 class="fw-bold mb-0 text-dark">@Model.TotalEmployees</h3>
+                    <small class="text-muted">En equipo</small>
+                </div>
+            </div>
+        </a>
+    </div>
+    }
+
+    @if (User.PuedeVerComercial())
+    {
+    <div class="col-6 col-md-4 col-xl-2">
+        <a asp-controller="Suppliers" asp-action="Index" class="text-decoration-none">
+            <div class="card stat-card h-100 border-start border-secondary border-4">
+                <div class="card-body p-3">
+                    <div class="d-flex justify-content-between align-items-center mb-2">
+                        <span class="text-muted small fw-semibold">PROVEEDORES</span>
+                        <div class="bg-secondary-subtle text-secondary rounded-circle d-flex align-items-center justify-content-center" style="width: 32px; height: 32px;">
+                            <i class="bi bi-truck"></i>
+                        </div>
+                    </div>
+                    <h3 class="fw-bold mb-0 text-dark">@Model.TotalSuppliers</h3>
+                    <small class="text-muted">Asociados</small>
+                </div>
+            </div>
+        </a>
+    </div>
+    }
+</div>
+
+<!-- Main Content Grid -->
+<div class="row g-4">
+    <!-- Left Column: Recent Orders & Top Products -->
+    <div class="col-lg-8">
+        @if (User.PuedeVerComercial())
+        {
+        <!-- Recent Orders Card -->
+        <div class="card mb-4">
+            <div class="card-header bg-white py-3 d-flex justify-content-between align-items-center">
+                <h5 class="mb-0 fw-bold d-flex align-items-center gap-2">
+                    <i class="bi bi-clock-history text-primary"></i> Últimos Pedidos Realizados
+                </h5>
+                <a asp-controller="Orders" asp-action="Index" class="btn btn-sm btn-outline-primary">
+                    Ver todos los pedidos <i class="bi bi-arrow-right"></i>
+                </a>
+            </div>
+            <div class="card-body p-0">
+                <div class="table-responsive">
+                    <table class="table table-hover mb-0">
+                        <thead>
+                            <tr>
+                                <th class="ps-3">ID</th>
+                                <th>Cliente</th>
+                                <th>Fecha</th>
+                                <th>Destino</th>
+                                <th>Flete</th>
+                                <th class="text-end pe-3">Acción</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @if (Model.RecentOrders.Any())
+                            {
+                                @foreach (var order in Model.RecentOrders)
+                                {
+                                    <tr>
+                                        <td class="ps-3 fw-bold">#@order.OrderId</td>
+                                        <td>
+                                            <span class="fw-semibold">@(order.Customer?.CompanyName ?? order.CustomerId ?? "Consumidor Final")</span>
+                                            @if (!string.IsNullOrEmpty(order.Customer?.ContactName))
+                                            {
+                                                <br /><small class="text-muted">@order.Customer.ContactName</small>
+                                            }
+                                        </td>
+                                        <td>@(order.OrderDate.HasValue ? order.OrderDate.Value.ToString("dd/MM/yyyy") : "-")</td>
+                                        <td>
+                                            <span class="badge bg-light text-dark border">
+                                                @(order.ShipCity ?? "-"), @(order.ShipCountry ?? "-")
+                                            </span>
+                                        </td>
+                                        <td class="fw-semibold">
+                                            $@(order.Freight.HasValue ? order.Freight.Value.ToString("N2") : "0.00")
+                                        </td>
+                                        <td class="text-end pe-3">
+                                            <a asp-controller="Orders" asp-action="Details" asp-route-id="@order.OrderId" class="btn btn-sm btn-light border" title="Ver detalle">
+                                                <i class="bi bi-eye"></i>
+                                            </a>
+                                        </td>
+                                    </tr>
+                                }
+                            }
+                            else
+                            {
+                                <tr>
+                                    <td colspan="6" class="text-center py-4 text-muted">No se encontraron pedidos recientes.</td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        }
+
+        <!-- Featured Products Card -->
+        <div class="card">
+            <div class="card-header bg-white py-3 d-flex justify-content-between align-items-center">
+                <h5 class="mb-0 fw-bold d-flex align-items-center gap-2">
+                    <i class="bi bi-stars text-warning"></i> Productos Destacados (Mayor Valor)
+                </h5>
+                <a asp-controller="Products" asp-action="Index" class="btn btn-sm btn-outline-primary">
+                    Ver catálogo completo <i class="bi bi-arrow-right"></i>
+                </a>
+            </div>
+            <div class="card-body p-0">
+                <div class="table-responsive">
+                    <table class="table table-hover mb-0">
+                        <thead>
+                            <tr>
+                                <th class="ps-3">Producto</th>
+                                <th>Categoría</th>
+                                <th>Precio Unitario</th>
+                                <th>Stock</th>
+                                <th class="text-end pe-3">Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var prod in Model.FeaturedProducts)
+                            {
+                                <tr>
+                                    <td class="ps-3">
+                                        <div class="fw-bold">@prod.ProductName</div>
+                                        <small class="text-muted">Prov: @(prod.Supplier?.CompanyName ?? "N/A")</small>
+                                    </td>
+                                    <td>
+                                        <span class="badge bg-info-subtle text-info border border-info-subtle">
+                                            @(prod.Category?.CategoryName ?? "General")
+                                        </span>
+                                    </td>
+                                    <td class="fw-bold text-success">
+                                        $@(prod.UnitPrice.HasValue ? prod.UnitPrice.Value.ToString("N2") : "0.00")
+                                    </td>
+                                    <td>
+                                        @if (prod.UnitsInStock <= 10)
+                                        {
+                                            <span class="badge bg-danger-subtle text-danger border border-danger-subtle">
+                                                <i class="bi bi-exclamation-triangle me-1"></i> @prod.UnitsInStock unid.
+                                            </span>
+                                        }
+                                        else
+                                        {
+                                            <span class="badge bg-success-subtle text-success border border-success-subtle">
+                                                @prod.UnitsInStock en stock
+                                            </span>
+                                        }
+                                    </td>
+                                    <td class="text-end pe-3">
+                                        <a asp-controller="Products" asp-action="Details" asp-route-id="@prod.ProductId" class="btn btn-sm btn-light border">
+                                            <i class="bi bi-eye"></i>
+                                        </a>
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Right Column: Categories & Quick Links -->
+    <div class="col-lg-4">
+        <!-- Categories Breakdown -->
+        <div class="card mb-4">
+            <div class="card-header bg-white py-3 d-flex justify-content-between align-items-center">
+                <h5 class="mb-0 fw-bold d-flex align-items-center gap-2">
+                    <i class="bi bi-tags text-info"></i> Categorías de Productos
+                </h5>
+                <a asp-controller="Categories" asp-action="Index" class="btn btn-sm btn-outline-info">
+                    Ver todas
+                </a>
+            </div>
+            <div class="card-body p-0">
+                <ul class="list-group list-group-flush">
+                    @foreach (var cat in Model.Categories)
+                    {
+                        <li class="list-group-item d-flex justify-content-between align-items-center py-3">
+                            <div>
+                                <h6 class="mb-0 fw-bold">@cat.CategoryName</h6>
+                                <small class="text-muted d-block text-truncate" style="max-width: 230px;" title="@cat.Description">
+                                    @(cat.Description ?? "Sin descripción")
+                                </small>
+                            </div>
+                            <span class="badge bg-primary rounded-pill">
+                                @cat.ProductCount productos
+                            </span>
+                        </li>
+                    }
+                </ul>
+            </div>
+        </div>
+
+        <!-- Quick Administration Hub -->
+        <div class="card">
+            <div class="card-header bg-white py-3">
+                <h5 class="mb-0 fw-bold d-flex align-items-center gap-2">
+                    <i class="bi bi-sliders text-secondary"></i> Accesos de Gestión
+                </h5>
+            </div>
+            <div class="card-body">
+                <div class="d-grid gap-2">
+                    @if (User.PuedeGestionar())
+                    {
+                    <a asp-controller="Products" asp-action="Create" class="btn btn-outline-primary d-flex align-items-center justify-content-between py-2">
+                        <span><i class="bi bi-plus-circle me-2"></i> Nuevo Producto</span>
+                        <i class="bi bi-chevron-right text-muted"></i>
+                    </a>
+                    }
+                    @if (User.PuedeGestionar())
+                    {
+                    <a asp-controller="Customers" asp-action="Create" class="btn btn-outline-success d-flex align-items-center justify-content-between py-2">
+                        <span><i class="bi bi-person-plus me-2"></i> Registrar Cliente</span>
+                        <i class="bi bi-chevron-right text-muted"></i>
+                    </a>
+                    }
+                    @if (User.PuedeGestionar())
+                    {
+                    <a asp-controller="Orders" asp-action="Create" class="btn btn-outline-warning d-flex align-items-center justify-content-between py-2">
+                        <span><i class="bi bi-cart-plus me-2"></i> Crear Pedido</span>
+                        <i class="bi bi-chevron-right text-muted"></i>
+                    </a>
+                    }
+                    @if (User.EsAdministrador())
+                    {
+                    <a asp-controller="Employees" asp-action="Index" class="btn btn-outline-danger d-flex align-items-center justify-content-between py-2">
+                        <span><i class="bi bi-people me-2"></i> Directorio de Empleados</span>
+                        <i class="bi bi-chevron-right text-muted"></i>
+                    </a>
+                    }
+                    @if (User.PuedeVerComercial())
+                    {
+                    <a asp-controller="Suppliers" asp-action="Index" class="btn btn-outline-secondary d-flex align-items-center justify-content-between py-2">
+                        <span><i class="bi bi-truck me-2"></i> Gestión de Proveedores</span>
+                        <i class="bi bi-chevron-right text-muted"></i>
+                    </a>
+                    }
+                    @if (User.EsAdministrador())
+                    {
+                        <a asp-controller="Usuarios" asp-action="Index" class="btn btn-outline-dark d-flex align-items-center justify-content-between py-2">
+                            <span><i class="bi bi-shield-lock me-2"></i> Usuarios y roles</span>
+                            <i class="bi bi-chevron-right text-muted"></i>
+                        </a>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
